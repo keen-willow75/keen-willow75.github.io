@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛网站_每日设计比赛平台_创意赛事实时报名</title>
+<meta name="description" content="每日大赛网站是面向设计师与创意人的每日赛事平台，提供每日设计比赛、平面与摄影赛事、实时榜单和报名通道，让每一次创作都有舞台。">
+<meta name="keywords" content="每日大赛网站,每日设计比赛,设计赛事平台,平面设计大赛,摄影比赛,创意赛事报名">
+<meta name="author" content="每日大赛网站">
+<link rel="canonical" href="https://www.meiridasai.example/">
+<meta property="og:title" content="每日大赛网站_每日设计比赛平台_创意赛事实时报名">
+<meta property="og:description" content="每日大赛网站提供每日设计比赛、平面与摄影赛事、实时榜单与报名通道，让每一次创作都有舞台。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "每日大赛网站",
+  "alternateName": "每日大赛",
+  "url": "https://www.meiridasai.example/",
+  "description": "每日大赛网站是面向设计师与创意人的每日赛事平台，提供每日设计比赛、平面与摄影赛事、实时榜单和报名通道。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "每日大赛网站",
+    "url": "https://www.meiridasai.example/",
+    "logo": "https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=160&q=60"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"每日大赛网站的赛事是否每天更新？","acceptedAnswer":{"@type":"Answer","text":"平台每个自然日上线新的每日设计比赛主题，涵盖平面、摄影、字体等方向，周六与周日合并为周末双日赛。"}},
+    {"@type":"Question","name":"参赛需要付费吗？","acceptedAnswer":{"@type":"Answer","text":"每日基础赛事免费参赛，专题赛道与城市联合赛按场次计费，报名页会明确标注费用与版权归属。"}},
+    {"@type":"Question","name":"作品版权归谁？","acceptedAnswer":{"@type":"Answer","text":"作品著作权始终归创作者所有，平台仅获得赛事展示、评审与榜单公示范围内的非独占使用权。"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#141a26;
+  --ink-2:#37415a;
+  --ink-3:#6b7691;
+  --line:#e3e7f0;
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --brand:#2f4dff;
+  --brand-d:#1f36c9;
+  --brand-l:#eaeeff;
+  --accent:#ff6a3d;
+  --accent-l:#fff1ea;
+  --teal:#0f9b8e;
+  --shadow:0 10px 30px rgba(20,26,38,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4.2vw,2.9rem)}
+h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+h3{font-size:1.06rem}
+p{margin:0 0 1em;color:var(--ink-2)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.02em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(47,77,255,.32);
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.5rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-l);color:var(--brand-d);outline:none}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  width:42px;height:42px;border-radius:11px;cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s;
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle.open span{background:transparent}
+.nav-toggle.open span::before{top:0;transform:rotate(45deg)}
+.nav-toggle.open span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(47,77,255,.16),transparent 60%),
+    radial-gradient(700px 380px at 4% 110%,rgba(255,106,61,.14),transparent 60%),
+    linear-gradient(180deg,#ffffff,#f4f6ff 85%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.4rem);
+  align-items:center;padding:clamp(2.4rem,7vw,5rem) 0;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--brand-l);color:var(--brand-d);
+  font-size:.82rem;font-weight:700;padding:.34rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:block}
+.hero h1 span{color:var(--brand)}
+.hero .lead{font-size:clamp(1rem,1.5vw,1.12rem);max-width:36em}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn:focus-visible{outline:3px solid rgba(47,77,255,.4);outline-offset:2px}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(47,77,255,.28)}
+.btn-primary:hover{background:var(--brand-d);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-d);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(1rem,3vw,2.4rem);margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-stats b{display:block;font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--ink);letter-spacing:-.02em}
+.hero-stats span{font-size:.85rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7)}
+.hero-card{
+  position:absolute;left:-6%;bottom:-8%;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.75rem 1rem;box-shadow:var(--shadow);font-size:.86rem;max-width:230px;
+}
+.hero-card b{display:block;color:var(--ink)}
+.hero-card span{color:var(--ink-3)}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.sec-head{max-width:44em;margin-bottom:1.8rem}
+.sec-eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:.5rem}
+.sec-head h2{position:relative;padding-left:.85rem}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:4px;
+  background:linear-gradient(180deg,var(--brand),var(--accent));
+}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfd7ff}
+.card h3{margin-bottom:.45rem}
+.card p{font-size:.94rem;margin-bottom:0}
+.icon-box{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-l);color:var(--brand-d);font-weight:800;font-size:.95rem;margin-bottom:.85rem;
+}
+.icon-box.accent{background:var(--accent-l);color:#c9421b}
+.icon-box.teal{background:#e6f7f5;color:#0b7d72}
+
+/* events */
+.events{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;cursor:pointer;font-size:.88rem;font-family:inherit;
+  transition:all .2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-d)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-input{
+  margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+  font-family:inherit;font-size:.9rem;min-width:200px;color:var(--ink);background:#fff;
+}
+.search-input:focus{outline:2px solid rgba(47,77,255,.35);outline-offset:1px;border-color:var(--brand)}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.event{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .22s,transform .22s}
+.event:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.event img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.event-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.event-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-3)}
+.chip{background:var(--brand-l);color:var(--brand-d);border-radius:6px;padding:.14rem .5rem;font-weight:700}
+.chip.warm{background:var(--accent-l);color:#c9421b}
+.chip.cool{background:#e6f7f5;color:#0b7d72}
+.event h3{font-size:1rem;margin:0}
+.event p{font-size:.88rem;margin:0}
+.event-foot{display:flex;align-items:center;gap:.6rem;margin-top:.4rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.3rem .62rem;
+  font-size:.8rem;cursor:pointer;font-family:inherit;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.3rem;transition:.18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-d)}
+.mini-btn.liked{background:var(--accent-l);border-color:#ffd0be;color:#c9421b;font-weight:700}
+.mini-btn.saved{background:var(--brand-l);border-color:#c6d0ff;color:var(--brand-d);font-weight:700}
+.event-foot .save{margin-left:auto}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* ranking */
+.rank-list{display:grid;gap:.7rem}
+.rank-row{
+  display:grid;grid-template-columns:52px 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.rank-row:hover{border-color:#cfd7ff;box-shadow:var(--shadow)}
+.rank-no{font-weight:800;font-size:1.15rem;color:var(--brand);text-align:center}
+.rank-row h3{font-size:.98rem;margin:0 0 .1rem}
+.rank-row p{font-size:.85rem;margin:0}
+.rank-score{font-weight:800;color:var(--teal);font-size:.95rem;white-space:nowrap}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;position:relative}
+.step b{display:block;font-size:1.6rem;color:var(--brand-l);font-weight:900;line-height:1;margin-bottom:.5rem;-webkit-text-stroke:1px #aab6ff}
+.step h3{font-size:.98rem}
+
+/* strip */
+.strip{background:linear-gradient(120deg,#182046,#2f4dff 62%,#5b76ff);color:#fff}
+.strip p{color:rgba(255,255,255,.86)}
+.strip h2{color:#fff}
+.strip .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+.strip .card p{color:rgba(255,255,255,.85)}
+.strip .strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:.65rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:.98rem;font-weight:700;
+  cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand-d)}
+.faq-q .pm{color:var(--brand);font-weight:800;font-size:1.1rem;transition:transform .22s}
+.faq-item.open .faq-q .pm{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-a p{font-size:.92rem;margin:0 0 1rem}
+.faq-item.open .faq-a{max-height:340px}
+
+/* about split */
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow)}
+.split-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1.2rem}
+.fact{background:#fff;border:1px solid var(--line);border-radius:13px;padding:.9rem 1rem}
+.fact b{display:block;color:var(--brand-d);font-size:1.15rem}
+.fact span{font-size:.85rem;color:var(--ink-3)}
+
+/* footer */
+footer{background:#111729;color:rgba(255,255,255,.72);padding:2.8rem 0 1.4rem;margin-top:0}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:1.6rem}
+footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+.foot-note{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+.foot-note a{text-decoration:underline;text-underline-offset:3px}
+
+/* toast & back-top */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);
+  background:#141a26;color:#fff;padding:.7rem 1.25rem;border-radius:11px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:#fff;color:var(--brand-d);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;box-shadow:var(--shadow);
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3,.event-grid,.strip .strip-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 6vw 1rem;gap:.15rem;
+    display:none;box-shadow:0 18px 30px rgba(20,26,38,.1);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .85rem;font-size:.96rem}
+  .hero-grid,.split{grid-template-columns:1fr}
+  .hero-card{position:static;margin-top:1rem;max-width:none}
+  .grid-3,.grid-2,.event-grid,.strip .strip-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .search-input{margin-left:0;width:100%}
+  .foot-grid{grid-template-columns:1fr}
+  .rank-row{grid-template-columns:40px 1fr;gap:.7rem}
+  .rank-score{grid-column:2;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="每日大赛网站 首页">
+      <span class="logo-mark" aria-hidden="true">赛</span>
+      <span>每日大赛网站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#events">赛事日历</a>
+      <a href="#ranking">实时榜单</a>
+      <a href="#process">参赛流程</a>
+      <a href="#tracks">专题赛道</a>
+      <a href="#about">关于我们</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i>每日大赛网站 · 每日设计比赛进行中</span>
+        <h1 id="hero-title">每一天，都有一个<span>值得参赛的主题</span></h1>
+        <p class="lead">每日大赛网站把赛事做成了一种日常节奏：每个自然日上线新的每日设计比赛主题，覆盖平面设计、品牌视觉、字体排版、摄影与插画等方向。提交、评审、公示在同一天闭环完成，让创意人保持手感，也让优秀作品被更多人看见。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#events">查看今日赛事</a>
+          <a class="btn btn-ghost" href="#process">了解参赛流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1,428</b><span>已开赛主题</span></div>
+          <div><b>26,900+</b><span>累计投稿作品</span></div>
+          <div><b>318</b><span>签约评审官</span></div>
+          <div><b>96.4%</b><span>成绩准时公示</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=70" alt="设计师在桌面摆放当日参赛海报与色彩稿，准备参加每日设计比赛" width="900" height="620" loading="eager" decoding="async">
+        <div class="hero-card">
+          <b>今日主题 · 城市招牌</b>
+          <span>距离提交截止还有 14 小时</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Platform Value</span>
+        <h2 id="why-title">为什么设计赛事平台需要“每日”的节奏</h2>
+        <p>传统大赛周期长、门槛高，一年能参与的场次有限。每日大赛网站用更轻量的赛制解决这个问题：主题当日公布、作品当日提交、评审当日打分，把练习、曝光与认可压缩在 24 小时之内，让持续创作真正发生。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">日</div>
+          <h3>日更主题，练手不断线</h3>
+          <p>每日大赛网站每天推出一个可落地的命题，难度分为入门、进阶与挑战三档。你可以只用一顿午餐的时间完成概念稿，也可以投入整天打磨细节，节奏由自己决定。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box accent" aria-hidden="true">评</div>
+          <h3>双方评审，避免闭门造车</h3>
+          <p>赛事采用评审官打分与社区互评并行的机制，前者保证专业判断，后者带来真实反馈。每一份投稿都能拿到结构化的评语，而不是孤零零的名次。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box teal" aria-hidden="true">榜</div>
+          <h3>榜单透明，成绩可追溯</h3>
+          <p>所有设计赛事平台的成绩都沉淀在榜单里。每日榜单、每周榜单与年度总榜彼此打通，你的每一次投稿都会累积积分，形成长期可展示的创作档案。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events" id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Daily Contests</span>
+        <h2 id="events-title">近期开赛的每日设计比赛</h2>
+        <p>下面展示的是每日大赛网站过去两周与未来一周的开放场次。可按类型筛选，也可直接输入关键词检索主题名称与命题方向。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="赛事类型筛选">
+        <button class="tag active" data-filter="all">全部赛事</button>
+        <button class="tag" data-filter="planar">平面设计</button>
+        <button class="tag" data-filter="photo">摄影比赛</button>
+        <button class="tag" data-filter="type">字体排版</button>
+        <button class="tag" data-filter="brand">品牌视觉</button>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索主题或类型…" aria-label="搜索赛事主题">
+      </div>
+
+      <div class="event-grid" id="eventGrid">
+        <article class="event" data-cat="planar" data-keywords="城市招牌 平面 字体 霓虹 街景">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=70" alt="夜间街道的霓虹招牌海报设计稿，用于平面设计大赛命题展示" width="800" height="500" loading="lazy" decoding="async">
+          <div class="event-body">
+            <div class="event-meta"><span class="chip">平面设计</span><span>今日 · 剩 14 小时</span></div>
+            <h3>城市招牌：用一张海报说清一条街</h3>
+            <p>以你所在城市的一条街为对象，提炼出最具识别度的招牌元素，完成一张 A2 竖版海报。评审关注信息层级与色彩记忆点。</p>
+            <div class="event-foot">
+              <button class="mini-btn like" data-count="428" aria-label="为这条赛事点赞">♥ <span>428</span></button>
+              <button class="mini-btn save" aria-label="收藏这条赛事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event" data-cat="photo" data-keywords="晨间光线 摄影 纪实 街头 光影">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="晨光穿过城市建筑投下的长条光影，摄影比赛纪实题材示例" width="800" height="500" loading="lazy" decoding="async">
+          <div class="event-body">
+            <div class="event-meta"><span class="chip cool">摄影比赛</span><span>今日 · 剩 9 小时</span></div>
+            <h3>晨间光线：90 分钟内的城市切片</h3>
+            <p>限定清晨时段拍摄，单张提交。鼓励使用自然光构图，禁止大幅合成。分组评审包含街头纪实与建筑光影两个细分类目。</p>
+            <div class="event-foot">
+              <button class="mini-btn like" data-count="312" aria-label="为这条赛事点赞">♥ <span>312</span></button>
+              <button class="mini-btn save" aria-label="收藏这条赛事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event" data-cat="type" data-keywords="汉字 字体 排版 结构 中文字体">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=70" alt="字稿与排版练习纸上的中文字体结构研究，字体排版赛道示例" width="800" height="500" loading="lazy" decoding="async">
+          <div class="event-body">
+            <div class="event-meta"><span class="chip warm">字体排版</span><span>每周三开赛</span></div>
+            <h3>骨与肉：单字结构的再设计</h3>
+            <p>任选一个常用汉字，完成骨架与笔形的重新设计，并附上设计说明。字体排版赛道鼓励克制、清晰、可延展的字形方案。</p>
+            <div class="event-foot">
+              <button class="mini-btn like" data-count="596" aria-label="为这条赛事点赞">♥ <span>596</span></button>
+              <button class="mini-btn save" aria-label="收藏这条赛事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event" data-cat="brand" data-keywords="小店铺 品牌 视觉系统 标志 包装">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=70" alt="咖啡小店杯套与标签的视觉系统陈列，品牌视觉赛事参考图" width="800" height="500" loading="lazy" decoding="async">
+          <div class="event-body">
+            <div class="event-meta"><span class="chip">品牌视觉</span><span>明日开赛</span></div>
+            <h3>街角小店：三件载体的视觉系统</h3>
+            <p>为一个虚构的社区小店设计标志、主色与两件落地载体。赛事强调系统一致性，而非单张视觉的炫技。</p>
+            <div class="event-foot">
+              <button class="mini-btn like" data-count="241" aria-label="为这条赛事点赞">♥ <span>241</span></button>
+              <button class="mini-btn save" aria-label="收藏这条赛事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event" data-cat="planar" data-keywords="信息图 数据 视觉 插画 信息传达">
+          <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=70" alt="多色数据信息图版面与图表排版，平面设计大赛信息设计命题" width="800" height="500" loading="lazy" decoding="async">
+          <div class="event-body">
+            <div class="event-meta"><span class="chip">平面设计</span><span>本周末双日赛</span></div>
+            <h3>一团数字：把数据讲成故事</h3>
+            <p>接取平台提供的公开数据包，完成一张可读性优先的信息图。评审将重点考察数据准确度与叙事逻辑，而不是装饰密度。</p>
+            <div class="event-foot">
+              <button class="mini-btn like" data-count="187" aria-label="为这条赛事点赞">♥ <span>187</span></button>
+              <button class="mini-btn save" aria-label="收藏这条赛事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event" data-cat="photo" data-keywords="市井 人像 街头 纪实 色彩">
+          <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&w=800&q=70" alt="街头市井中的人物侧影与彩色墙面，摄影比赛人像组示例" width="800" height="500" loading="lazy" decoding="async">
+          <div class="event-body">
+            <div class="event-meta"><span class="chip cool">摄影比赛</span><span>本周六开赛</span></div>
+            <h3>市井三十秒：不摆拍的真实瞬间</h3>
+            <p>一次快门，三十厘米内的距离感。赛事限定未经摆拍的现场记录，鼓励用构图与色彩讲完一个含蓄的故事。</p>
+            <div class="event-foot">
+              <button class="mini-btn like" data-count="274" aria-label="为这条赛事点赞">♥ <span>274</span></button>
+              <button class="mini-btn save" aria-label="收藏这条赛事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip" hidden>没有匹配的赛事，换个关键词试试，或查看全部赛事。</div>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section id="ranking" aria-labelledby="ranking-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Live Ranking</span>
+        <h2 id="ranking-title">本周赛事榜单与作者积分</h2>
+        <p>榜单是每日大赛网站最被关注的板块。它统计的不只是名次，还包括完成度、命题贴合度与社区反馈三项加权分数，让稳定的创作者持续积累优势。</p>
+      </div>
+      <div class="rank-list">
+        <div class="rank-row">
+          <div class="rank-no">01</div>
+          <div><h3>街灯与雨痕：一张城市冬夜的海报</h3><p>平面设计大赛 · 命题贴合度 96 · 完成度 94</p></div>
+          <div class="rank-score">94.2 分</div>
+        </div>
+        <div class="rank-row">
+          <div class="rank-no">02</div>
+          <div><h3>《框》——汉字骨架的三次实验</h3><p>字体排版赛道 · 命题贴合度 93 · 完成度 95</p></div>
+          <div class="rank-score">92.8 分</div>
+        </div>
+        <div class="rank-row">
+          <div class="rank-no">03</div>
+          <div><h3>清晨七点的菜市场与一束斜光</h3><p>摄影比赛 · 现场感 95 · 构图 91</p></div>
+          <div class="rank-score">91.5 分</div>
+        </div>
+        <div class="rank-row">
+          <div class="rank-no">04</div>
+          <div><h3>社区面包房：从标志到纸袋的完整系统</h3><p>品牌视觉 · 系统一致性 92 · 落地感 89</p></div>
+          <div class="rank-score">89.9 分</div>
+        </div>
+        <div class="rank-row">
+          <div class="rank-no">05</div>
+          <div><h3>一张会呼吸的信息图：城市通勤数据</h3><p>平面设计大赛 · 信息准确 94 · 叙事 87</p></div>
+          <div class="rank-score">88.6 分</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" aria-labelledby="process-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">How To Join</span>
+        <h2 id="process-title">从看到主题到成绩公示，只需四步</h2>
+        <p>每日大赛网站刻意把报名流程做轻：不需要复杂材料，也不要求长篇自述。你只需准备好作品文件与一段不超过 120 字的创作说明。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>选一场当天的赛事</h3><p>在赛事日历中查看命题、交付规格与截止时间，确认自己的档期后点击报名。</p></div>
+        <div class="step"><b>02</b><h3>提交作品与说明</h3><p>上传 JPG 或 PDF 文件，填写创作说明与使用素材清单，平台自动校验尺寸。</p></div>
+        <div class="step"><b>03</b><h3>评审与社区互评</h3><p>评审官按维度打分并给出评语，同时开放 6 小时社区互评窗口，作品页实时汇总。</p></div>
+        <div class="step"><b>04</b><h3>榜单公示与积分结算</h3><p>当日 22 点公示成绩并结算积分，入围作品进入周榜与作品展示页。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section class="strip" id="tracks" aria-labelledby="tracks-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow" style="color:#aab6ff">Special Tracks</span>
+        <h2 id="tracks-title">每日大赛网站的三条长期专题赛道</h2>
+        <p>除了每日主题，平台还保留三条跨季度运营的专题赛道，用来承载更完整的创作计划。它们与每日赛事共享积分体系，但评价标准更侧重长期投入。</p>
+      </div>
+      <div class="strip-grid">
+        <article class="card">
+          <h3>城市视觉观察计划</h3>
+          <p>以一座城市为对象，连续记录招牌、导视、招贴与公共空间的视觉变迁。每季度入选一组作品进行线下展陈，创作者获得署名与展签。这条赛道特别适合习惯街头拍摄与田野调研的设计师。</p>
+        </article>
+        <article class="card">
+          <h3>字体实验室</h3>
+          <p>面向中文字体与拉丁字体的字形研究，从笔画、字面到排版样张逐层推进。赛事每月发布一次字表，提交者可获得结构化的字形诊断报告，用于后续字库开发的迭代参考。</p>
+        </article>
+        <article class="card">
+          <h3>小生意视觉扶持</h3>
+          <p>联合社区小店征集真实需求方，创作者为其提供标志与基础物料设计。被选中的方案将落地制作，设计者保留署名权，也是新手建立完整项目经验的稳妥入口。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="评审团队围坐讨论设计作品评分，每日大赛网站幕后评审场景" width="900" height="640" loading="lazy" decoding="async">
+      <div>
+        <span class="sec-eyebrow">About Us</span>
+        <h2 id="about-title">我们相信，比赛的密度决定成长的速度</h2>
+        <p>每日大赛网站成立于一个很朴素的判断：设计能力不是读出来的，是在一次次限时命题里磨出来的。因此平台把赛事排布理解为一种训练计划——命题要有边界，评审要对得上口径，反馈必须当天到达。</p>
+        <p>平台的评审官由一线品牌设计师、字体研发者、摄影编辑与高校教师组成，采用轮值制度并公开评审维度。对于争议分数，系统会保留原始评分记录，创作者可以在结果页申请复核。我们希望设计赛事平台本身也是透明的、可被检验的。</p>
+        <p>目前每日大赛网站已与多座城市的创意园区、独立书店与影像空间建立内容合作，优秀作品会进入线下展陈与小册子出版序列。对创作者而言，参与一场细分的小比赛，往往比等待一个遥远的大奖更容易被看见。</p>
+        <div class="split-facts">
+          <div class="fact"><b>2019</b><span>平台首个每日主题上线</span></div>
+          <div class="fact"><b>365 天</b><span>全年不间断开赛</span></div>
+          <div class="fact"><b>48 小时</b><span>争议分数复核时限</span></div>
+          <div class="fact"><b>0 元</b><span>每日基础场次报名费</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2 id="faq-title">参赛前你最想确认的六个问题</h2>
+        <p>如果以下内容仍未覆盖你的疑问，可以在页脚提交反馈，运营同学会在一个工作日内回复。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">每日大赛网站的赛事真的每天都有吗？<span class="pm" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>是的。平台每个自然日上线新主题，周六与周日合并为周末双日赛。遇重大节日会调整为专题长赛期，但不会出现整周空档，赛事日历会提前一周公示排期。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">参赛是否需要缴纳报名费？<span class="pm" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>每日基础场次完全免费。专题赛道、城市联合赛与线下展陈类场次会按场次收取少量费用，用于物料制作与评审补贴，报名页会在提交前明确标注金额。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">作品的版权与使用权如何界定？<span class="pm" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>著作权始终归创作者本人所有。参赛即视为授权平台在赛事展示、评审、榜单公示与年度回顾范围内进行非独占使用；如需商业授权，平台会单独联系创作者并另行签署协议。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以同时提交多件作品吗？<span class="pm" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>同一用户在同一场次可提交最多两件作品，但采用同一方案改动的版本只计一件。多件提交的作品分别评分，积分按最优成绩计算，避免重复刷分。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">评审分数从哪里来，能否申请复核？<span class="pm" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>分数由命题贴合度、完成度、原创性与表达四维加权得出，社区互评占 20% 权重。若你认为计分有误或存在明显偏差，可在成绩公示后 48 小时内提交复核申请，系统将调取原始评分记录重新核算。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新手适合从哪一类赛事开始？<span class="pm" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>建议先参加标注“入门”的平面命题或小生意视觉扶持赛道，交付要求明确、评审反馈篇幅最长。连续参与两周后，再尝试字体与摄影等专业化更强的分组。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>每日大赛网站</h4>
+        <p style="color:rgba(255,255,255,.68);font-size:.9rem;max-width:34em">面向设计师与创意人的每日赛事平台，以每日设计比赛、平面与摄影赛事为载体，通过透明评审与实时榜单帮助创作者持续精进。</p>
+      </div>
+      <div>
+        <h4>赛事入口</h4>
+        <ul>
+          <li><a href="#events">今日赛事日历</a></li>
+          <li><a href="#events">平面设计大赛</a></li>
+          <li><a href="#events">摄影比赛分组</a></li>
+          <li><a href="#tracks">字体实验室</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>平台信息</h4>
+        <ul>
+          <li><a href="#about">关于每日大赛网站</a></li>
+          <li><a href="#ranking">实时榜单规则</a></li>
+          <li><a href="#process">参赛流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>创作者服务</h4>
+        <ul>
+          <li><button class="mini-btn" id="copyLink" style="background:transparent;color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">复制本页链接</button></li>
+          <li><button class="mini-btn" id="shareBtn" style="background:transparent;color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">分享给同行</button></li>
+          <li><button class="mini-btn" id="feedbackBtn" style="background:transparent;color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25)">提交反馈</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 每日大赛网站 版权所有 · 更新时间：2026 年 12 月</span>
+      <span><a href="#top">返回页面顶部</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast'), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 赛事筛选 + 搜索 */
+  var tags = document.querySelectorAll('.tag');
+  var events = document.querySelectorAll('.event');
+  var input = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = input.value.trim().toLowerCase();
+    var visible = 0;
+    events.forEach(function(el){
+      var catOk = currentFilter === 'all' || el.dataset.cat === currentFilter;
+      var text = (el.textContent + ' ' + (el.dataset.keywords || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible > 0;
+  }
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      currentFilter = t.dataset.filter;
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  /* 点赞 + 收藏 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已为这场赛事点赞' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏，可在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 / 分享 / 反馈 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制'); }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: location.href}).catch(function(){});
+    } else {
+      showToast('可复制本页链接后分享给同行');
+    }
+  });
+  document.getElementById('feedbackBtn').addEventListener('click', function(){
+    showToast('反馈入口已收到，运营将在 1 个工作日内联系你');
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
